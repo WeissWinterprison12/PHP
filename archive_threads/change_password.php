@@ -14,6 +14,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "All fields are required.";
     } elseif ($new_password !== $confirm_password) {
         $errors[] = "Passwords do not match.";
+    } elseif (!preg_match('/^[A-Za-z0-9]{8,}$/', $new_password)) {
+        $errors[] = "Password must be at least 8 characters long and must contain only letters and numbers";
     } else {
         $stmt = $conn->prepare("SELECT * FROM users WHERE email = ? AND security_question = ?");
         $stmt->bind_param("ss", $email, $security_question);
