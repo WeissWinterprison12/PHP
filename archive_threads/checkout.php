@@ -56,10 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $bank_name = $_POST['bank_name'] ?? null;
 
     switch ($shipping_region) {
-        case 'Luzon': $shipping_fee = 99; break;
-        case 'Visayas':
-        case 'Mindanao': $shipping_fee = 150; break;
-        case 'International': $shipping_fee = 3000; break;
+        case 'Standard Local': $shipping_fee = 99; break;
+        case 'Express Air Local': $shipping_fee = 150; break;
         default: $shipping_fee = 0;
     }
 
@@ -126,12 +124,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <textarea name="address" required><?= htmlspecialchars($user['address']) ?></textarea>
         </label>
 
-        <label>Shipping Region:
+        <label>Shipping Fee:
             <select name="shipping_region" id="shipping_region" required>
-                <option value="Luzon">Luzon - ₱99</option>
-                <option value="Visayas">Visayas - ₱150</option>
-                <option value="Mindanao">Mindanao - ₱150</option>
-                <option value="International">International - ₱3000</option>
+                <option value="Standard Local">Standard Local - ₱99</option>
+                <option value="Express Air Local">Express Air Local- ₱150</option>
+                
             </select>
         </label>
 
@@ -173,10 +170,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         const totalElem = document.getElementById("total");
 
         const shippingFees = {
-            "Luzon": 99,
-            "Visayas": 150,
-            "Mindanao": 150,
-            "International": 3000
+            "Standard Local": 99,
+            "Express Air Local": 150,
+            
         };
 
         const rawSubtotal = parseFloat(<?= $subtotal ?>);

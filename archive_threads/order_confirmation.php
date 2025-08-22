@@ -135,7 +135,7 @@ $item_result = $item_stmt->get_result();
             <p><strong>Reference Code:</strong> <?= htmlspecialchars($ref); ?></p>
             <p><strong>Status:</strong> <?= ucfirst($order['status']); ?></p>
             <p><strong>Total Amount:</strong> ₱<?= number_format($order['total_amount'], 2); ?></p>
-            <p><strong>Shipping Region:</strong> <?= $order['shipping_region']; ?> (₱<?= number_format($order['shipping_fee'], 2); ?>)</p>
+            <p><strong>Shipping Fee:</strong> <?= $order['shipping_region']; ?> (₱<?= number_format($order['shipping_fee'], 2); ?>)</p>
             <p><strong>Order Date:</strong> <?= date("F j, Y, g:i a", strtotime($order['placed_at'])); ?></p>
         </div>
 

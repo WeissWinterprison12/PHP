@@ -173,7 +173,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <select name="role" class="form-select form-select-lg" required>
         <option value="">- Select Account Type -</option>
         <option value="user">User</option>
-        <option value="seller">Seller</option>
     </select>
 </div>
 

@@ -24,14 +24,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             'role' => $user['role']
         ];
 
-        // Redirect based on role
         if ($user['role'] === 'admin') {
+            header("Location: admin.php");
+            exit;
+        } elseif ($user['role'] === 'seller') {
             header("Location: admin.php");
             exit;
         } else {
             header("Location: index.php");
             exit;
         }
+
     }
 }
 }
